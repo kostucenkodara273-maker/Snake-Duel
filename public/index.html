@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake Race</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="top-bar">
+      <div id="profile-trigger" class="profile-preview">
+        <img
+          src="https://api.dicebear.com/7.x/avataaars/svg?seed=Guest"
+          id="user-avatar"
+          alt="avatar"
+        />
+        <div class="user-info">
+          <span id="user-name">Guest</span>
+          <span id="user-rating">Rating: 0</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="auth-screen" class="screen">
+      <h1 class="title">PROFILE</h1>
+      <div class="auth-container">
+        <input
+          type="text"
+          id="auth-username"
+          placeholder="Enter your nickname"
+          autocomplete="off"
+        />
+
+        <div class="auth-buttons">
+          <button id="btn-login" class="btn-main">Save & Play</button>
+          <button class="btn-back">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="main-menu" class="screen active">
+      <h1>SNAKE RACE</h1>
+      <div class="menu-buttons">
+        <button id="btn-single">Single player</button>
+        <button id="btn-multi">Online game</button>
+      </div>
+    </div>
+
+    <div id="single-menu" class="screen">
+      <h2>Select field</h2>
+      <div class="menu-buttons">
+        <button id="btn-classic">Classic (no barriers)</button>
+        <button id="btn-obstacles">With barriers</button>
+        <button class="btn-back">Back</button>
+      </div>
+    </div>
+
+    <div id="multi-menu" class="screen">
+      <h2>Online game</h2>
+      <div class="menu-buttons">
+        <button id="btn-create-room">Create game</button>
+        <div class="search-by-id">
+          <button id="btn-find-opponent">Find an opponent</button>
+        </div>
+        <button class="btn-back">Back</button>
+      </div>
+    </div>
+
+    <div id="lobby-settings" class="screen">
+      <h2>Select Field</h2>
+      <div class="menu-buttons">
+        <button id="btn-multi-classic">Classic (no barriers)</button>
+        <button id="btn-multi-obstacles">With barriers</button>
+        <button class="btn-back">Back</button>
+      </div>
+    </div>
+
+    <div id="search-screen" class="screen">
+      <h2 id="search-title" style="color: #aad751">Searching...</h2>
+      <p
+        id="search-status"
+        style="color: white; font-size: 18px; margin-bottom: 20px"
+      >
+        Looking for a game...
+      </p>
+      <div class="loader"></div>
+      <div class="menu-buttons">
+        <button class="btn-back" id="btn-cancel-search">Cancel</button>
+      </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+      <div class="game-container-flex">
+        <div class="game-wrapper">
+          <div class="info-panel">
+            <div class="score-box">Score: <span id="scoreValue">0</span></div>
+            <div class="score-box" style="margin-left: 20px">
+              Level: <span id="levelValue">1</span>
+            </div>
+          </div>
+          <canvas id="game" width="544" height="544"></canvas>
+        </div>
+
+        <div id="opponent-hud" class="hidden">
+          <div class="opponent-info">
+            <img
+              src="https://api.dicebear.com/7.x/avataaars/svg?seed=Opponent"
+              id="opp-avatar"
+              alt="avatar"
+            />
+            <div class="opp-text">
+              <span id="opp-id">ID: 0000</span>
+              <span id="opp-stats">Score: 0 | Lvl: 1</span>
+            </div>
+          </div>
+          <canvas id="opponent-view" width="250" height="250"></canvas>
+        </div>
+      </div>
+
+      <div id="game-over-modal" class="modal hidden">
+        <h2 id="modal-title">Game over</h2>
+        <p id="modal-level-info">Level: <span id="final-level">0</span></p>
+        <p>Score: <span id="final-score">0</span></p>
+        <div class="modal-buttons">
+          <button id="btn-restart">Play again</button>
+          <button id="btn-to-menu">Back to menu</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="globals.js"></script>
+    <script src="ui.js"></script>
+    <script src="network.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
